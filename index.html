@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>毛线小铺 · 编织起针与行数换算 | 成人百科导航</title>
+<meta name="description" content="输入样片密度、花样和目标尺寸，计算起针数、行数与预计尺寸。含成人百科入口，仅限成年人。">
+<style>
+*{box-sizing:border-box}body,h1,h2,p{margin:0}body{font:16px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}
+a,button,input,select{font:inherit;color:inherit}a{text-decoration:none}button,select{cursor:pointer}button{border:0;background:none;padding:0;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.wrap{width:min(90%,1160px);margin:auto}
+nav,.brand,.adult,footer,.resources a{display:flex;align-items:center}
+nav{min-height:76px;gap:32px;font-size:15px}nav svg{width:34px}.brand{margin-right:auto;font-weight:bold;font-size:23px;gap:10px}.adult{padding:8px 17px;gap:10px;font-weight:700}
+.adult:after,.resources a:after{content:"↗";font-family:Arial;font-size:18px;line-height:1}
+.jump:hover,footer a:hover{text-decoration:underline;text-underline-offset:6px}
+.resources{padding:48px 0}.resources h2{font-size:22px;margin-bottom:18px}.links{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.resources a{gap:8px;justify-content:space-between}.resources small{display:block;font-size:14px;font-weight:400;opacity:.84}.resources a:hover b{text-decoration:underline}
+footer{font-size:13px;justify-content:space-between;padding:22px 0;gap:15px}footer a{white-space:nowrap}
+@media(max-width:760px){nav{min-height:62px;gap:10px}.brand{font-size:19px;gap:6px}nav svg{width:27px}.adult{font-size:14px;padding:7px 11px;gap:5px}.jump{display:none}.links{grid-template-columns:1fr;gap:10px}.resources{padding:30px 0}.resources h2{margin-bottom:12px}}
+
+body{--focus:#40654a;--berry:#9c2647;--paper:#fffbf3;color:#452d28;background-color:#fff7ed;background-image:linear-gradient(90deg,#f6b8a829 50%,transparent 50%),linear-gradient(#f6b8a829 50%,transparent 50%);background-size:36px 36px}
+.wrap{max-width:1040px}header{background:var(--paper);border-bottom:2px dashed #ecc3af}.brand,h1{color:var(--berry);font-weight:900}.brand svg{width:39px}.adult{background:var(--berry);color:white;border-radius:30px}.adult:hover{background:#761a35}
+.shop{margin-top:34px;background:#fcf2e8;border-radius:34px;box-shadow:0 5px 0 #d099781f,0 14px 32px #6935190c;overflow:hidden;border:1px solid #edd0bb}
+.banner{display:flex;align-items:center;justify-content:space-evenly;padding:26px 5% 24px;gap:2%}.banner img{width:42%;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(transparent,#000 5%,#000 94%,transparent);mask-composite:intersect}.copy{text-align:left}
+h1{font-size:clamp(38px,5vw,68px);line-height:1.22;letter-spacing:.015em;-webkit-text-stroke:.02em}.copy p{margin:14px 0;color:#704b40;font-size:17px}
+.examples{display:flex;gap:9px;flex-wrap:wrap}.examples button{border:1px solid #dbb2a0;color:#6a4037;border-radius:22px;padding:7px 18px;background:#fffbf3;font-size:15px;font-weight:bold}.examples button[aria-pressed=true]{background:#40654a;border-color:#40654a;color:white}.examples button:hover{border-color:#40654a}
+#play{display:grid;grid-template-columns:1.28fr 1fr;padding:36px 5% 40px;gap:6%;background:var(--paper);border-top:2px dashed #e3baa2}
+h2{font-size:21px}.group{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}
+label{font-size:14px;font-weight:bold;min-width:0}label span{display:flex;align-items:center;gap:4px;background:white;border-radius:13px;border:1px solid #ddc8ba;padding:8px 13px;margin-top:5px;font-size:14px;color:#765648;font-weight:400}
+input{background:none;min-width:0;width:100%;border:none;font:bold 21px/1.5 Georgia,serif;color:#452d28;padding:0;outline:none}input:focus-visible{outline:none}label span:focus-within{outline:2px solid var(--focus)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.row button{padding:5px 0;font-size:14px;color:var(--berry);text-decoration:underline;text-underline-offset:4px}
+input[aria-invalid=true]{color:var(--berry)}label span:has([aria-invalid=true]){border-color:var(--berry)}.note{color:#765648;font-size:14px;margin-top:14px}.result{border-radius:24px;outline:2px dashed #db948e;outline-offset:-9px;background:#ffdfd1;padding:32px 9%;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.result h2{color:var(--berry);letter-spacing:.08em}.numbers{display:grid;grid-template-columns:1fr 1fr;padding:18px 0 22px;border-bottom:1px solid #e6afa0;gap:8px}.numbers b{font: bold clamp(36px,3.8vw,52px)/1.25 Georgia;color:var(--berry);display:block;overflow-wrap:anywhere}.numbers div{min-width:0}.numbers b.long{font-size:26px}.result p{margin-top:17px;font-size:15px}.result strong{font-size:20px;display:block}
+.resources h2{text-align:center;color:var(--berry)}.resources a{background:var(--paper);border-radius:19px;padding:17px 22px;border:1px solid #ebcdb9}.resources a:after{color:var(--berry)}footer{border-top:2px dashed #d9aa93}
+@media(max-width:880px){#play{gap:4%;padding:26px 4%}.examples button{padding:6px 12px}.banner{padding-inline:3%}.result{padding:28px 7%}.group{gap:12px}.copy p{font-size:15px}}
+@media(max-width:720px){.shop{margin-top:17px;border-radius:24px}.banner{flex-direction:column-reverse;padding:15px 3% 20px;gap:7px}.banner img{width:min(72%,265px)}.copy{text-align:center}h1{font-size:clamp(32px,9.3vw,45px)}.copy p{font-size:14px;margin:8px 0 14px}.examples{justify-content:center;gap:6px}.examples button{font-size:14px;padding:8px 10px}#play{grid-template-columns:1fr;gap:18px;padding:20px 5%}.row{margin-bottom:10px}label span{padding:7px 9px}h2{font-size:19px}.note{font-size:13px}.result{padding:22px 7%}.numbers{padding:10px 0}.result p{margin-top:10px}.brand svg{width:30px}}
+
+</style></head>
+<body id="top">
+<header><nav class="wrap" aria-label="站点导航">
+<a class="brand" href="#top"><svg viewBox="0 0 44 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="18" cy="22" r="15"/><path d="M5 15q14 2 20 20M9 10q14 3 21 21M6 31l9-10M11 35l8-10M15 7l-3-5m10 5 4-5M23 17l7-4m-4 8 6-3M17 37c13 0 12-6 24-2"/></svg>毛线小铺</a>
+<a class="jump" href="#play">起针计算</a><a class="jump" href="#more">编织图解</a>
+<a class="adult" href="https://chengrenbaike.com/" target="_blank" rel="noopener noreferrer">成人百科 18+</a>
+</nav></header>
+<main>
+
+<div class="wrap shop">
+<div class="banner">
+<div class="copy"><h1>织几针才合适？</h1><p>选个织物试试，或填入你想织的尺寸。</p>
+<div class="examples" aria-label="参考尺寸">
+<button aria-pressed="true">围巾</button><button aria-pressed="false">杯垫</button><button aria-pressed="false">抱枕片</button><button aria-pressed="false">盖毯</button>
+</div></div>
+<img src="hero.jpg" alt="毛毡小猫趴在彩色毛线球和杏色围巾上">
+</div>
+<section id="play">
+<div><div class="row"><h2>起针计算</h2><button id="reset">恢复示例</button></div>
+<div class="group">
+<label>样片横向针数 / 10 cm<span><input type="number" inputmode="numeric" step="1" min="1" max="200" value="21" required>针</span></label>
+<label>样片纵向行数 / 10 cm<span><input type="number" inputmode="numeric" step="1" min="1" max="200" value="28" required>行</span></label>
+<label>目标宽度<span><input type="number" inputmode="decimal" step="0.1" min="0.1" max="1000" value="24" required>cm</span></label>
+<label>目标长度<span><input type="number" inputmode="decimal" step="0.1" min="0.1" max="1000" value="160" required>cm</span></label>
+<label>每组花样<span><input type="number" inputmode="numeric" step="1" min="1" max="100" value="4" required>针</span></label>
+<label>两侧边针合计<span><input type="number" inputmode="numeric" step="1" min="0" max="100" value="2" required>针</span></label>
+</div>
+<p class="note">量取样片中央 10 × 10 cm 的针数和行数。平针填 1 针，不留边填 0 针。</p>
+</div>
+<div class="result" aria-live="polite">
+<h2>你的编织单</h2>
+<div class="numbers"><div>起针<b id="cast"></b>针</div><div>织到<b id="rows"></b>行</div></div>
+<p id="pattern"></p><p>预计宽 × 长<strong id="size"></strong></p>
+</div>
+</section></div>
+<section id="more" class="wrap resources"><h2>编织图解</h2>
+<div class="links"><a href="https://www.ravelry.com/" target="_blank" rel="noopener noreferrer"><span><b>Ravelry</b><small>登录后浏览织友作品</small></span></a>
+<a href="https://www.lionbrand.com/collections/knitting-patterns" target="_blank" rel="noopener noreferrer"><span><b>Lion Brand</b><small>棒针编织图解</small></span></a>
+<a href="https://www.craftyarncouncil.com/" target="_blank" rel="noopener noreferrer"><span><b>Craft Yarn Council</b><small>针号与线材标准</small></span></a></div></section>
+</main>
+<footer class="wrap"><span>预计尺寸按样片密度计算，请以实际织片为准。</span><a href="#top">回到顶部 ↑</a></footer>
+<script>
+const $ = id => document.getElementById(id);
+
+const fields=[...document.querySelectorAll('input')];
+const examples=[...document.querySelectorAll('.examples button')];
+const presets=[[24,160],[10,10],[45,45],[90,120]];
+const labels=['样片针数','样片行数','目标宽度','目标长度','花样针数','边针总数'];
+const format=n=>Number(n.toFixed(2));
+function calculate(){
+  const [across,down,width,length,repeat,edges]=fields.map(field=>field.valueAsNumber);
+  examples.forEach((b,i)=>b.setAttribute('aria-pressed',width===presets[i][0]&&length===presets[i][1]));
+  fields.forEach(f=>f.setAttribute('aria-invalid',!f.validity.valid));
+  const invalid=fields.findIndex(f=>!f.validity.valid);
+  if(invalid!==-1){
+    const f=fields[invalid];
+    $('cast').textContent=$('rows').textContent=$('size').textContent='—';
+    $('pattern').textContent=labels[invalid]+'请填 '+f.min+' 至 '+f.max+(f.step==='1'?' 之间的整数':'，最多一位小数');
+    return;
+  }
+  const groups=Math.max(1,Math.round((Math.round(width*10)*across-edges*100)/(repeat*100)));
+  const cast=groups*repeat+edges;
+  const rows=Math.max(1,Math.round(Math.round(length*10)*down/100));
+  $('cast').classList.toggle('long',cast>=1000);
+  $('rows').classList.toggle('long',rows>=1000);
+  $('cast').textContent=cast;
+  $('rows').textContent=rows;
+  $('pattern').textContent=groups+' 组 × '+repeat+' 针'+(edges?' ＋ '+edges+' 针边针':'，不留边')+'。按整组取最接近的宽度，至少织一组。';
+  $('size').textContent=format(cast*10/across)+' × '+format(rows*10/down)+' cm';
+}
+fields.forEach(f=>f.addEventListener('input',calculate));
+examples.forEach((b,i)=>b.onclick=()=>{
+  [fields[2].value,fields[3].value]=presets[i];
+  calculate();
+});
+$('reset').onclick=()=>{fields.forEach(f=>f.value=f.defaultValue);calculate()};
+calculate();
+</script>
+</body></html>
